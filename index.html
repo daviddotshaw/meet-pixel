@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#764ba2">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Meet Pixel!</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ─── Splash Screen ─── -->
+  <div id="splash" class="screen active">
+    <div class="splash-content">
+      <div class="splash-robot">🤖</div>
+      <h1 class="splash-title">Meet Pixel!</h1>
+      <p class="splash-sub">Your robot friend who loves to learn!</p>
+      <div class="splash-buttons hidden" id="splash-buttons">
+        <button class="btn btn-explore" id="btn-explore">🔍 Let's Explore!</button>
+        <button class="btn btn-quiz"    id="btn-quiz">⭐ Quiz Time!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── Game Screen ─── -->
+  <div id="game" class="screen">
+
+    <div class="game-header">
+      <div class="mode-badge" id="mode-badge">🔍 Explore</div>
+      <div class="score-area hidden" id="score-area"><span id="stars"></span></div>
+      <button class="btn-quit" id="btn-quit">Quit</button>
+    </div>
+
+    <div class="quiz-panel hidden" id="quiz-panel">
+      <p id="quiz-question"></p>
+    </div>
+
+    <!-- Label bubble sits over the SVG -->
+    <div class="pixel-stage">
+      <div id="label-bubble" class="label-bubble hidden">
+        <span id="bubble-text"></span>
+      </div>
+
+      <!-- ══════════════════════════════════════════
+           PIXEL THE ROBOT  —  320 × 520 viewBox
+           ══════════════════════════════════════════ -->
+      <svg id="pixel-svg" viewBox="0 0 320 520" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="gHead" cx="38%" cy="30%" r="70%">
+            <stop offset="0%"   stop-color="#7EC8E3"/>
+            <stop offset="100%" stop-color="#2471A3"/>
+          </radialGradient>
+          <linearGradient id="gBody" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%"   stop-color="#5DADE2"/>
+            <stop offset="100%" stop-color="#1A6FA0"/>
+          </linearGradient>
+          <linearGradient id="gArm" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%"   stop-color="#6BB8DC"/>
+            <stop offset="100%" stop-color="#1A6FA0"/>
+          </linearGradient>
+          <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="4" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <filter id="shadow" x="-15%" y="-10%" width="130%" height="130%">
+            <feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="rgba(0,0,0,0.35)"/>
+          </filter>
+        </defs>
+
+        <!-- Ground shadow -->
+        <ellipse cx="160" cy="512" rx="88" ry="10" fill="rgba(0,0,0,0.18)"/>
+
+        <!-- ── Full character (floating animation target) ── -->
+        <g id="pixel-character" filter="url(#shadow)">
+
+          <!-- Arms (drawn before body so body overlaps the inner ends) -->
+          <rect x="16"  y="242" width="62" height="30" rx="15" fill="url(#gArm)" stroke="#1A5276" stroke-width="2"/>
+          <rect x="242" y="242" width="62" height="30" rx="15" fill="url(#gArm)" stroke="#1A5276" stroke-width="2"/>
+
+          <!-- ── HANDS ── -->
+          <g class="hs" id="hs-hands" data-part="hands">
+            <g id="g-hand-left">
+              <circle cx="28"  cy="290" r="27" fill="#F39C12" stroke="#D68910" stroke-width="2.5"/>
+              <line x1="14"  y1="282" x2="42"  y2="282" stroke="rgba(0,0,0,0.14)" stroke-width="2" stroke-linecap="round"/>
+              <line x1="12"  y1="290" x2="44"  y2="290" stroke="rgba(0,0,0,0.14)" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="20" cy="274" r="5" fill="rgba(255,255,255,0.28)"/>
+            </g>
+            <g id="g-hand-right">
+              <circle cx="292" cy="290" r="27" fill="#F39C12" stroke="#D68910" stroke-width="2.5"/>
+              <line x1="278" y1="282" x2="306" y2="282" stroke="rgba(0,0,0,0.14)" stroke-width="2" stroke-linecap="round"/>
+              <line x1="276" y1="290" x2="308" y2="290" stroke="rgba(0,0,0,0.14)" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="284" cy="274" r="5" fill="rgba(255,255,255,0.28)"/>
+            </g>
+            <rect x="0"   y="260" width="58" height="62" fill="transparent"/>
+            <rect x="262" y="260" width="58" height="62" fill="transparent"/>
+          </g>
+
+          <!-- Legs -->
+          <rect x="104" y="390" width="46" height="78" rx="13" fill="#1A6FA0" stroke="#1A5276" stroke-width="2"/>
+          <rect x="170" y="390" width="46" height="78" rx="13" fill="#1A6FA0" stroke="#1A5276" stroke-width="2"/>
+          <rect x="110" y="397" width="14" height="38" rx="5" fill="rgba(255,255,255,0.1)"/>
+          <rect x="176" y="397" width="14" height="38" rx="5" fill="rgba(255,255,255,0.1)"/>
+
+          <!-- ── FEET ── -->
+          <g class="hs" id="hs-feet" data-part="feet">
+            <g id="g-foot-left">
+              <ellipse cx="116" cy="470" rx="44" ry="24" fill="#1A252F" stroke="#2C3E50" stroke-width="2"/>
+              <ellipse cx="104" cy="460" rx="18" ry="10" fill="rgba(255,255,255,0.09)"/>
+            </g>
+            <g id="g-foot-right">
+              <ellipse cx="204" cy="470" rx="44" ry="24" fill="#1A252F" stroke="#2C3E50" stroke-width="2"/>
+              <ellipse cx="192" cy="460" rx="18" ry="10" fill="rgba(255,255,255,0.09)"/>
+            </g>
+            <rect x="68"  y="446" width="98" height="50" fill="transparent"/>
+            <rect x="154" y="446" width="98" height="50" fill="transparent"/>
+          </g>
+
+          <!-- Body / torso -->
+          <rect x="76" y="238" width="168" height="158" rx="28" fill="url(#gBody)" stroke="#1A5276" stroke-width="3"/>
+          <rect x="90" y="248" width="68" height="26" rx="10" fill="rgba(255,255,255,0.11)"/>
+          <!-- Shoulder bolts -->
+          <circle cx="92"  cy="260" r="9" fill="#1A5276" stroke="#0E3A57" stroke-width="1.5"/>
+          <circle cx="92"  cy="260" r="4" fill="#0E3A57"/>
+          <circle cx="228" cy="260" r="9" fill="#1A5276" stroke="#0E3A57" stroke-width="1.5"/>
+          <circle cx="228" cy="260" r="4" fill="#0E3A57"/>
+
+          <!-- ── TUMMY (belly screen) ── -->
+          <g class="hs" id="hs-tummy" data-part="tummy">
+            <rect x="104" y="262" width="112" height="102" rx="16" fill="#080E1C" stroke="#17A589" stroke-width="2.5"/>
+            <rect x="109" y="267" width="102" height="92"  rx="12" fill="#0B1929"/>
+            <!-- Heart -->
+            <path id="pixel-heart" d="M160 296 C160 296 143 281 131 289 C123 295 123 307 131 315 L160 338 L189 315 C197 307 197 295 189 289 C177 281 160 296 160 296Z" fill="#E74C3C"/>
+            <!-- Pulse line -->
+            <polyline id="pulse-line" points="110,350 122,350 128,339 134,358 140,332 146,352 152,348 168,348 174,340 180,358 186,348 210,348" fill="none" stroke="#1ABC9C" stroke-width="2.2" stroke-linejoin="round" opacity="0.88"/>
+            <!-- Screen glare -->
+            <rect x="113" y="271" width="34" height="10" rx="4" fill="rgba(255,255,255,0.07)"/>
+            <!-- Hit area -->
+            <rect x="100" y="257" width="120" height="112" fill="transparent" rx="16"/>
+          </g>
+
+          <!-- Neck -->
+          <rect x="137" y="214" width="46" height="30" rx="8" fill="#1A6FA0" stroke="#1A5276" stroke-width="2"/>
+          <line x1="149" y1="217" x2="149" y2="241" stroke="rgba(0,0,0,0.18)" stroke-width="1.5"/>
+          <line x1="160" y1="217" x2="160" y2="241" stroke="rgba(0,0,0,0.18)" stroke-width="1.5"/>
+          <line x1="171" y1="217" x2="171" y2="241" stroke="rgba(0,0,0,0.18)" stroke-width="1.5"/>
+
+          <!-- Head -->
+          <circle cx="160" cy="120" r="96" fill="url(#gHead)" stroke="#1A5276" stroke-width="3"/>
+          <ellipse cx="124" cy="72" rx="38" ry="24" fill="rgba(255,255,255,0.13)"/>
+
+          <!-- ── EARS ── -->
+          <g class="hs" id="hs-ears" data-part="ears">
+            <g id="g-ear-left">
+              <rect x="52" y="90" width="20" height="52" rx="10" fill="#F39C12" stroke="#D68910" stroke-width="2"/>
+              <circle cx="62" cy="116" r="8" fill="#F1C40F"/>
+              <circle cx="62" cy="107" r="3" fill="rgba(255,255,255,0.4)"/>
+            </g>
+            <g id="g-ear-right">
+              <rect x="248" y="90" width="20" height="52" rx="10" fill="#F39C12" stroke="#D68910" stroke-width="2"/>
+              <circle cx="258" cy="116" r="8" fill="#F1C40F"/>
+              <circle cx="258" cy="107" r="3" fill="rgba(255,255,255,0.4)"/>
+            </g>
+            <rect x="36"  y="76" width="48" height="80" fill="transparent"/>
+            <rect x="236" y="76" width="48" height="80" fill="transparent"/>
+          </g>
+
+          <!-- ── EYES ── -->
+          <g class="hs" id="hs-eyes" data-part="eyes">
+            <g id="g-eye-left"  style="transform-box:fill-box;transform-origin:center;">
+              <circle cx="120" cy="107" r="28" fill="white" stroke="#BDC3C7" stroke-width="1.5"/>
+              <circle cx="120" cy="109" r="16" fill="#2980B9"/>
+              <circle cx="120" cy="109" r="9"  fill="#1A252F"/>
+              <circle cx="127" cy="102" r="5"  fill="white"/>
+              <circle cx="130" cy="107" r="2"  fill="white" opacity="0.7"/>
+            </g>
+            <g id="g-eye-right" style="transform-box:fill-box;transform-origin:center;">
+              <circle cx="200" cy="107" r="28" fill="white" stroke="#BDC3C7" stroke-width="1.5"/>
+              <circle cx="200" cy="109" r="16" fill="#2980B9"/>
+              <circle cx="200" cy="109" r="9"  fill="#1A252F"/>
+              <circle cx="207" cy="102" r="5"  fill="white"/>
+              <circle cx="210" cy="107" r="2"  fill="white" opacity="0.7"/>
+            </g>
+            <rect x="80" y="76" width="160" height="64" fill="transparent"/>
+          </g>
+
+          <!-- ── NOSE ── -->
+          <g class="hs" id="hs-nose" data-part="nose">
+            <rect x="148" y="144" width="24" height="16" rx="8" fill="#E74C3C" stroke="#C0392B" stroke-width="2"/>
+            <rect x="152" y="148" width="7"  height="4"  rx="2" fill="rgba(255,255,255,0.4)"/>
+            <rect x="130" y="135" width="60" height="34" fill="transparent"/>
+          </g>
+
+          <!-- ── MOUTH ── -->
+          <g class="hs" id="hs-mouth" data-part="mouth">
+            <path d="M 132 167 Q 160 194 188 167" stroke="#1A252F" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <path d="M 136 167 Q 160 183 184 167 Q 160 174 136 167Z" fill="white" opacity="0.65"/>
+            <!-- Cheek blush -->
+            <ellipse cx="106" cy="156" rx="15" ry="9" fill="#F1948A" opacity="0.38"/>
+            <ellipse cx="214" cy="156" rx="15" ry="9" fill="#F1948A" opacity="0.38"/>
+            <rect x="118" y="159" width="84" height="46" fill="transparent"/>
+          </g>
+
+          <!-- Antenna (drawn last = on top) -->
+          <line x1="160" y1="24" x2="160" y2="54" stroke="#F1C40F" stroke-width="5" stroke-linecap="round"/>
+          <circle id="antenna-ball" cx="160" cy="17" r="14" fill="#F1C40F" filter="url(#glow)"/>
+          <circle cx="155" cy="12" r="4" fill="rgba(255,255,255,0.5)"/>
+
+        </g><!-- /pixel-character -->
+      </svg>
+    </div><!-- /pixel-stage -->
+  </div><!-- /game -->
+
+  <!-- Particle / confetti layer -->
+  <div id="particles" aria-hidden="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
